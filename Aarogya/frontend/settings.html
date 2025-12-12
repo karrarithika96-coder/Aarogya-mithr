@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AarogyaMitr</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header relative">
+        <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+        <h1>⚙️ Settings</h1>
+    </header>
+
+    <div class="container">
+        <div class="setting-item">
+            <div class="setting-label">🌐 Language</div>
+            <select class="select-setting" id="languageSelect" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="te">Telugu</option>
+                <option value="hi">Hindi</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-label">📝 Font Size</div>
+            <select class="select-setting" id="fontSizeSelect" onchange="changeFontSize(this.value)">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-label">🌙 Dark Mode</div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">About App</h3>
+            <p><strong>Version:</strong> 1.0.0</p>
+            <p><strong>Developer:</strong> Rithika</p>
+            <p style="margin-top: 1rem;">AarogyaMitr - Your Health Companion</p>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+

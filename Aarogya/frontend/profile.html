@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AarogyaMitr</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header relative">
+        <div class="header-left">
+            <h1>🏥 AarogyaMitr</h1>
+            <p>Your Health Companion</p>
+        </div>
+        <div class="header-right"></div>
+    </header>
+
+    <main class="container">
+        <div class="card" style="max-width:720px;margin:2rem auto;padding:2rem">
+            <h2>My Profile</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profileName">Full name</label>
+                    <input id="profileName" type="text" required>
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input id="profileEmail" type="email" disabled>
+                </div>
+                <div style="display:flex;gap:0.5rem;align-items:center;justify-content:flex-start;">
+                    <button class="btn btn-primary" type="submit">Save</button>
+                    <button id="logoutBtnFooter" class="btn btn-secondary" type="button">Logout</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        (function(){
+            if (!requireAuth()) return;
+            const current = JSON.parse(localStorage.getItem('currentUser'));
+            if (current) {
+                document.getElementById('profileName').value = current.name || '';
+                document.getElementById('profileEmail').value = current.email || '';
+            }
+            const logoutFooter = document.getElementById('logoutBtnFooter');
+            if (logoutFooter) logoutFooter.addEventListener('click', function(){ logout(); });
+        })();
+    </script>
+</body>
+</html>
